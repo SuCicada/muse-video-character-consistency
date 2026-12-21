@@ -1,0 +1,138 @@
+---
+name: muse-video-character-consistency
+description: Keep an anime character identical across AI video shots (Muse Video 2 and other reference-image video models) with a locked trait profile, identity anchors in every shot prompt, anti-drift negatives, and frame-check acceptance. Use whenever the user wants a multi-shot anime video, a character appearing in several clips, or complains the character keeps changing between generations.
+---
+
+# Anime character consistency for AI video
+
+Video models drift harder than image models: hair color shifts mid-clip,
+a braid dissolves by shot two, the hair ornament vanishes. The fix is
+structural, not luck. Lock the character once, repeat the lock in every
+shot, and check frames before accepting a clip.
+
+## 1. Build the character profile first
+
+Before any prompt, write the profile as fixed fields. Identity traits
+only — the things that make viewers say "same girl":
+
+```text
+name:        (working name)
+hair:        color + style + length        e.g. brown hair, long hair, side braid
+eyes:        color + shape                 e.g. blue eyes
+ornament:    signature accessory           e.g. white X hair ornament, left side
+outfit:      base outfit                   e.g. cream turtleneck sweater, navy pleated skirt
+features:    mole / scar / glasses / etc.  e.g. star charm on bag
+style:       art style                     e.g. soft anime coloring, cinematic light
+```
+
+Rules:
+
+- 5–7 locked traits is the sweet spot. Locking everything makes prompts
+  brittle; lock identity, let scenes breathe.
+- Accessories and ornaments are the strongest anchors. A hair ornament
+  does more for recognizability than hair color alone.
+- Note the side for asymmetric traits (braid side, ornament side, mole
+  side) — models flip them unless told.
+
+## 2. Make a reference sheet before video
+
+Generate or pick reference images first, then feed them to the video
+model as references:
+
+1. **Front portrait** — face, hair, ornament clearly visible.
+2. **Three-quarter / side view** — braid, profile, outfit silhouette.
+3. **Full body** — outfit and proportions.
+4. **Expression set** (optional) — neutral, smile, surprised.
+
+Accept a reference only if every locked trait is correct in it. A wrong
+reference poisons every shot downstream.
+
+## 3. Compose every shot prompt with anchors
+
+Every shot prompt repeats the identity block verbatim — same words, same
+order — then adds scene, action, camera. Never paraphrase the identity
+block between shots; wording drift becomes character drift.
+
+Template:
+
+```text
+[identity block] , [scene], [action], [expression], [camera], [style]
+
+identity block:
+"the same anime girl: brown hair in a side braid over her left shoulder,
+white X hair ornament, blue eyes, cream turtleneck sweater,
+navy pleated skirt"
+```
+
+- Put the identity block first. Models weight early tokens more.
+- Repeat the ornament and braid in the action line too if hands or wind
+  interact with hair ("her side braid sways as she turns").
+- One action per shot. Multi-action prompts spend the model's attention
+  budget and identity is what gets dropped.
+
+## 4. Anti-drift negatives
+
+Derive negatives from the profile, don't hand-write them from memory:
+
+- Every other hair color: `blonde hair, black hair, pink hair, red hair`
+  (whatever the profile is not).
+- Every other eye color.
+- Missing-anchor terms: `missing hair ornament, no braid, loose hair`.
+- Generic guards: `different character, inconsistent character,
+  face change, morphing, identity drift`.
+- Side flips: `braid on wrong side, mirrored` when asymmetry matters.
+
+## 5. Shot list, then generate
+
+Write the shot list before generating anything. Each shot: scene, action,
+expression, camera, duration. 3–6 shots is a good first sequence.
+
+Example (same profile as above):
+
+```text
+1. rainy neon street at night | holding a clear umbrella, looking up |
+   wistful | medium shot, slow push-in
+2. classroom by the window | reading a book, page turn |
+   gentle smile | close-up over shoulder
+3. snowy forest path | looking up at falling snow |
+   quiet wonder | side profile, slow pan
+```
+
+Generate shot 1 first and pass it through the frame check before doing
+the rest — if the lock fails, fix the prompt once, not six times.
+
+## 6. Frame-check acceptance
+
+Extract frames (start / middle / end of each clip) and check every
+locked trait:
+
+- [ ] Hair color and style unchanged, braid present and on the right side
+- [ ] Ornament present in every frame where the head is visible
+- [ ] Eye color unchanged
+- [ ] Outfit matches the profile (or the planned outfit change)
+- [ ] No face morphing between first and last frame
+
+A clip that fails one trait gets regenerated with that trait's wording
+strengthened ("white X hair ornament clearly visible") — not accepted
+with "close enough". Drift compounds across a sequence; viewers notice
+the one shot where she became someone else.
+
+## Troubleshooting
+
+- **Ornament keeps vanishing** → move it earlier in the identity block,
+  add it to the action line, check the reference sheet shows it large.
+- **Hair color drifts warm/cool between shots** → lock lighting words
+  too ("consistent soft daylight"), avoid scene lighting that recolors
+  hair (neon, sunset) or accept it as lighting, not identity.
+- **Face changes but traits hold** → stronger reference images beat
+  longer prompts; regenerate the reference sheet with a clearer front
+  portrait.
+- **Everything drifts in long clips** → shorten shots. Two 5-second
+  locked shots beat one 10-second morph.
+
+## Honest boundary
+
+This is prompt-and-reference level consistency. It greatly reduces drift
+but is not an identity guarantee like a trained LoRA. Say so when the
+user asks for "exactly the same face" — then offer the LoRA route as
+the heavier option.
