@@ -32,7 +32,9 @@ Rules:
 - Accessories and ornaments are the strongest anchors. A hair ornament
   does more for recognizability than hair color alone.
 - Note the side for asymmetric traits (braid side, ornament side, mole
-  side) — models flip them unless told.
+  side) — models flip them unless told. Also note counts: "exactly one
+  side braid, the other side loose unbraided hair, never twin braids."
+  Models happily grow a second braid mid-spin if the count is unstated.
 
 ## 2. Make a reference sheet before video
 
@@ -46,6 +48,11 @@ model as references:
 
 Accept a reference only if every locked trait is correct in it. A wrong
 reference poisons every shot downstream.
+
+For multi-scene sequences, also make one **anchor image per scene**
+(the character in that scene's setting and pose) and verify sides and
+counts in each anchor before generating video from it. Scene anchors
+catch mirror flips and extra braids while they are still cheap to fix.
 
 ## 3. Compose every shot prompt with anchors
 
@@ -106,8 +113,12 @@ the rest — if the lock fails, fix the prompt once, not six times.
 Extract frames (start / middle / end of each clip) and check every
 locked trait:
 
-- [ ] Hair color and style unchanged, braid present and on the right side
-- [ ] Ornament present in every frame where the head is visible
+- [ ] Hair color and style unchanged, braid present, on the correct
+      side, and the braid **count** is still exactly what the profile
+      says (one braid has not become two during a spin)
+- [ ] Ornament present in every frame where the head is visible, and
+      still on the correct side — check sides, not just presence.
+      A mirrored ornament is the most common silent failure.
 - [ ] Eye color unchanged
 - [ ] Outfit matches the profile (or the planned outfit change)
 - [ ] No face morphing between first and last frame
