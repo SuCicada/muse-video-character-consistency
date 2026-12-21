@@ -23,12 +23,18 @@ re-rolling and hoping:
    trait before a clip is accepted. "Close enough" is how shot four
    becomes a different girl.
 
+![Demo: the same character across three video scenes, traits locked](assets/demo.gif)
+
+*One profile — brown hair, side braid, X hair ornament, blue eyes, cream
+turtleneck — held across three video scenes: rainy neon street,
+classroom, snow. Full video: [assets/demo.mp4](assets/demo.mp4).
+AI-generated demo of what trait-locked prompts aim for.*
+
 ![Without locking the character drifts every scene; with trait locking she stays the same](assets/comparison.gif)
 
-*Same three scenes, two ways. Left: no locking — hair, hairstyle, eye
-color and ornament mutate scene to scene. Right: one profile,
-trait-locked into every prompt. Demo images are AI-generated
-illustrations of what trait-locked prompts aim for.*
+*Why it matters: without locking (left) hair, hairstyle, eye color and
+ornament mutate scene to scene; with one locked profile (right) she
+stays the same person.*
 
 ## Install
 
