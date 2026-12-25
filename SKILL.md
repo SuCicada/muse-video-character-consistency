@@ -1,6 +1,6 @@
 ---
 name: muse-video-character-consistency
-description: Keep an anime character identical across AI video shots (Muse Video 2 and other reference-image video models) with a locked trait profile, identity anchors in every shot prompt, anti-drift negatives, and frame-check acceptance. Use whenever the user wants a multi-shot anime video, a character appearing in several clips, or complains the character keeps changing between generations.
+description: "Anime character consistency for AI video generation — keep the same character identical across shots in Muse Video 2 and other reference-image video models. Locked trait profile, identity anchors in every video prompt, anti-drift negatives, frame-check acceptance. Use for multi-shot anime video, character drift, face changing between clips, or consistent character video prompts."
 ---
 
 # Anime character consistency for AI video
