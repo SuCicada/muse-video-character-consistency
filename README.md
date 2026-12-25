@@ -56,6 +56,42 @@ Or clone into your agent's skills directory. The skill is a single
 - "Build a reference sheet and shot list for this character before we
   generate anything."
 
+## Worked example: short-haired character
+
+A character does not need a braid or a hair ornament to have a strong
+identity anchor. For this original example, use the shape of the glasses,
+short side part and a small asymmetric facial feature instead.
+
+```text
+name:        Ren
+hair:        black, short, side-parted to his left
+eyes:        dark brown, almond-shaped
+ornament:    rectangular black glasses; no hair ornament
+outfit:      forest-green blazer, white shirt, charcoal trousers
+features:    one small mole below his right eye
+style:       clean anime linework, soft coloring
+```
+
+Use the same identity block first in every shot prompt:
+
+```text
+the same anime boy: short black hair side-parted to his left, dark brown
+almond-shaped eyes, rectangular black glasses, one small mole below
+his right eye, forest-green blazer, white shirt, charcoal trousers
+```
+
+For example, append `library, reaching for a book, medium shot` in one shot
+and `school hallway, adjusting his glasses, close-up` in the next. Keep the
+identity block identical in both. Derived negatives include `long hair,
+blonde hair, red hair, blue eyes, missing glasses, round glasses, missing
+mole, mirrored mole, different character, face morphing`.
+
+On the front, side and full-body reference sheet, confirm the hair part,
+glasses shape, right-side mole and uniform. When checking start, middle and
+end frames, reject a clip if the glasses vanish, the mole moves to the
+other side, or the hair changes length. This is a prompt example, not a
+claim that a particular video model will preserve every trait.
+
 ## Related
 
 - [comfyui-character-consistency](https://github.com/SuCicada/comfyui-character-consistency)
