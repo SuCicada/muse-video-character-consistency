@@ -4,6 +4,12 @@ An agent skill that keeps an anime character **the same person** across
 AI video shots — for Muse Video 2 and other reference-image video
 models.
 
+![Example grid: the same character across rain, classroom and snow scenes](assets/example-grid.png)
+
+*Same character, three high-motion scenes — rain spin, classroom
+stretch, snow jump. Brown hair, single side braid, X ornament, blue
+eyes and cream turtleneck stay locked in every frame.*
+
 Video models drift harder than image models: brown hair turns blonde by
 shot three, the side braid dissolves, the hair ornament vanishes. This
 skill makes your agent lock the character structurally instead of
