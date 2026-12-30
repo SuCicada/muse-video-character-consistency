@@ -128,6 +128,25 @@ strengthened ("white X hair ornament clearly visible") — not accepted
 with "close enough". Drift compounds across a sequence; viewers notice
 the one shot where she became someone else.
 
+### Retry cap: stop regenerating, escalate
+
+Regeneration is not free, and a trait that keeps failing is usually a
+wording or reference problem, not bad luck. Cap retries per shot and
+per trait:
+
+- At most **2 regenerations for the same failed trait in the same
+  shot** (3 attempts total for that shot). Each retry must change
+  something specific — stronger wording, a larger/clearer reference,
+  a simpler action — never re-roll the identical prompt hoping.
+- If the cap is hit, stop generating. Show the user the **best frame
+  so far** and name the **one trait that keeps failing**, then let
+  them choose: change the wording or reference and retry, accept the
+  best frame as-is, or drop / re-stage the shot so the trait is not
+  load-bearing (e.g. turn the head away from a side the model flips).
+- Never silently burn generations past the cap, and never silently
+  accept a failed trait either. The cap exists so the decision — and
+  the cost — stays with the user.
+
 ## Troubleshooting
 
 - **Ornament keeps vanishing** → move it earlier in the identity block,
