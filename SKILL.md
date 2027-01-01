@@ -147,6 +147,61 @@ per trait:
   accept a failed trait either. The cap exists so the decision — and
   the cost — stays with the user.
 
+## Two-character scenes
+
+When two characters share a shot, traits can move from one to the other,
+ornaments can duplicate, or the two people can merge. Extend the
+single-character workflow rather than combining their profiles into one.
+
+- Keep a separate locked profile (§1) and verbatim identity block (§3)
+  for each character. Label them A and B (or names), put both blocks
+  first in the same order in every shared-shot prompt, and name the
+  actor in each action. State their screen positions for each shot;
+  left/right traits refer to the character's own body, not the screen.
+- Derive anti-swap negatives from the other profile (§4): forbid B's
+  distinctive traits on A and A's on B. Do not copy the single-character
+  global negatives into a pair prompt: banning black hair would also
+  ban a legitimate black-haired B. Use character-specific negatives
+  where supported; otherwise describe the separation positively and
+  avoid unqualified bans on valid traits.
+- Make separate reference sheets (§2) and a pair-shot anchor with both
+  characters in the intended framing. Associate each reference with
+  its label where supported. Verify both profiles, ownership, sides,
+  counts and distinct silhouettes before accepting the anchor. Labels
+  identify the subjects in the prompt, not text to render in the image.
+
+Invented example (one shared shot, with separate A and B identity blocks):
+
+```text
+A — Mira: brown hair, exactly one braid over her left shoulder,
+one white X ornament above her left temple, blue eyes, cream sweater,
+navy skirt.
+B — Ren: short black unbraided hair, one gold triangle ornament above
+her right temple, green eyes, teal jacket, grey trousers.
+Scene: library, Mira on screen left, Ren on screen right, side by side.
+Action: Mira waves once; Ren stands still. Static medium two-shot.
+Style: soft anime coloring, neutral daylight.
+Separation: A's hair stays brown and braided with her white X;
+B's hair stays black and unbraided with her gold triangle.
+Avoid (character-specific): triangle or black hair on A,
+X ornament or braid on B, duplicate ornaments, merged people.
+```
+
+At the §6 frame check, inspect A and B separately at start / middle / end
+(and at any visible crossing or turn). Check every locked trait, side,
+count and face against that character's profile; verify two distinct
+people and exactly one of each ornament on its owner when both are
+visible, with no extras or swapped traits. Mark occluded traits as
+unverified, not passed; inspect another visible frame or re-stage if the
+trait cannot be checked. Apply the existing retry cap to the failing
+character's trait in that shot, with a specific change on each retry.
+Do not reset the shot's retry budget when the other character fails.
+
+If faces overlap, characters cross repeatedly, or swapping persists
+despite a clear pair anchor, simplify the action or use separate
+single-character shots (e.g. shot/reverse-shot). Escalate at the retry
+cap; prompt labels and references do not guarantee distinct identities.
+
 ## Troubleshooting
 
 - **Ornament keeps vanishing** → move it earlier in the identity block,
